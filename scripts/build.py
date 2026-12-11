@@ -102,22 +102,22 @@ ws.column_dimensions['A'].width = 30; ws.column_dimensions['B'].width = 120
 n_cur = sum(1 for k in M if M[k][1]);
 lines = [
  ('title', 'Azure Security Baselines - Consolidated and Updated (December 2026)'),
- ('', 'Prepared for Olukayode Osilaja. Built on 11 December 2026 from Microsoft Learn and the Microsoft SecurityBenchmarks repository.'),
- ('head', 'Premise verification'),
- ('Your premise', 'The three Google Drive folders hold 107 Azure service security baseline spreadsheets: 41 at version 1.0, 37 at version 1.1, and 29 at version 2.0, covering 69 distinct Azure services. All were last modified by Microsoft on 17 May 2022.'),
+ ('', 'Prepared by Olukayode Osilaja. Built on 11 December 2026 from Microsoft Learn and the Microsoft SecurityBenchmarks repository.'),
+ ('head', 'Verification'),
+ ('Starting point', 'The legacy library holds 107 Azure service security baseline spreadsheets: 41 at version 1.0, 37 at version 1.1, and 29 at version 2.0, covering 69 distinct Azure services. All were last modified by Microsoft on 17 May 2022.'),
  ('Finding', 'CONFIRMED. Those files are built on the Azure Security Benchmark (ASB) v1 and v2 and map to CIS Controls v7.1. Microsoft has replaced them twice since then.'),
- ('Lineage', 'ASB v1 (your v1.0 and v1.1 files)  ->  ASB v2 (your v2.0 files)  ->  ASB v3  ->  Microsoft cloud security benchmark (MCSB) v1, the October 2022 rebrand of ASB  ->  MCSB v2 (public preview announced 12 November 2025).'),
+ ('Lineage', 'ASB v1 (baseline files v1.0 and v1.1)  ->  ASB v2 (baseline files v2.0)  ->  ASB v3  ->  Microsoft cloud security benchmark (MCSB) v1, the October 2022 rebrand of ASB  ->  MCSB v2 (public preview announced 12 November 2025).'),
  ('Current controls', 'MCSB v2 (preview) is now the version Microsoft presents first on Microsoft Learn and states that it supersedes MCSB v1. It has 12 domains and 81 controls, adds an Artificial Intelligence Security domain (AI-1 to AI-7), drops the Governance and Strategy domain, and maps each control to NIST SP 800-53 Rev. 5, PCI-DSS v4, CIS Controls v8.1, NIST CSF 2.0, ISO 27001:2022 and SOC 2. It is still labelled preview.'),
  ('Current service baselines', 'Microsoft has not published MCSB v2 service baselines. The per-service baselines on Microsoft Learn remain on MCSB v1.0. Many now carry a Microsoft banner stating they are based on a previous benchmark version and may contain outdated guidance; that flag is captured per service on the Service Crosswalk tab.'),
- ('Coverage result', f'{n_cur} of your 69 services have a Microsoft baseline on Learn and are consolidated in this workbook (one of these, Data Lake Analytics, is for a service retired on 29 February 2024). 5 have no current baseline (Microsoft Entra ID, Defender for Identity, Service Fabric, Cloud Services (classic), Azure Database for MariaDB). Two database services were replaced by Flexible Server, and several services were renamed.'),
+ ('Coverage result', f'{n_cur} of the 69 legacy services have a Microsoft baseline on Learn and are consolidated in this workbook (one of these, Data Lake Analytics, is for a service retired on 29 February 2024). 5 have no current baseline (Microsoft Entra ID, Defender for Identity, Service Fabric, Cloud Services (classic), Azure Database for MariaDB). Two database services were replaced by Flexible Server, and several services were renamed.'),
  ('head', 'How to use this workbook'),
- ('Service Crosswalk', 'One row per service from your old folders: which old versions you held, the current name, status, benchmark basis, Learn update date, number of current feature rows (live formula), and the Learn link.'),
+ ('Service Crosswalk', 'One row per legacy service: which legacy baseline versions exist, the current name, status, benchmark basis, Learn update date, number of current feature rows (live formula), and the Learn link.'),
  ('Service Baselines (MCSB v1)', 'Every current baseline in one filterable table (one row per security feature). Each row also shows the NIST SP 800-53 Rev. 5, ISO 27001:2022, PCI-DSS v4, CIS v8.1, NIST CSF 2.0 and SOC 2 requirements for its control. Filter by Service and Responsibility = Customer to get a ready-made audit checklist for that service.'),
  ('Security Profiles', 'High-impact service behaviors per service (host/OS access, VNet deployment, customer content at rest).'),
  ('MCSB v2 Controls (Preview)', 'The 81 current benchmark controls with principle, risk, MITRE ATT&CK, implementation steps, criticality and six framework mappings. Use this as the control catalog going forward.'),
  ('MCSB v1 Controls', 'The control set the service baselines are written against, with CIS v8, NIST 800-53 r4 and PCI-DSS 3.2.1 mappings, plus a live lookup showing whether each control ID still exists in MCSB v2 and its v2 title.'),
  ('head', 'Recommended next step'),
- ('Action', 'Retire the three old Drive folders (ASB v1.0, v1.1, v2.0) as reference-only and use this workbook as the single source. Re-check Microsoft Learn when MCSB v2 leaves preview or when v2 service baselines are published.'),
+ ('Action', 'Treat the legacy ASB v1.0, v1.1 and v2.0 baseline files as reference only and use this workbook as the single source. Re-check Microsoft Learn when MCSB v2 leaves preview or when v2 service baselines are published.'),
  ('head', 'Sources'),
  ('MCSB v2 overview', 'https://learn.microsoft.com/en-us/security/benchmark/azure/overview'),
  ('MCSB v2 CIS mapping', 'https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-cis-controls-mapping'),
@@ -140,7 +140,7 @@ for k, v in lines:
 
 # ---------- write tabs ----------
 ws = wb.create_sheet('Service Crosswalk')
-table(ws, ['Original File (ASB)', 'Versions You Held', 'Current Service Name', 'Status', 'Current Benchmark Basis',
+table(ws, ['Original File (ASB)', 'Legacy Versions', 'Current Service Name', 'Status', 'Current Benchmark Basis',
            'Learn Last Updated', 'Current Feature Rows', 'Microsoft "Outdated" Banner', 'Notes', 'Microsoft Learn Baseline'],
       cw_rows, [38, 14, 40, 22, 16, 13, 12, 14, 60, 55])
 for i in range(2, len(cw_rows) + 2):
