@@ -5,7 +5,10 @@ This repository holds a single Excel workbook that replaces 107 legacy Azure ser
 - **Microsoft cloud security benchmark (MCSB) v2 (preview)**: the current control catalog (81 controls in 12 domains, including the new Artificial Intelligence Security domain).
 - **MCSB v1 service baselines**: the current per-service security baselines on Microsoft Learn (Microsoft has not yet published v2 service baselines).
 
-**Workbook:** [`Azure Security Baselines - Consolidated MCSB Dec 2026.xlsx`](./Azure%20Security%20Baselines%20-%20Consolidated%20MCSB%20Dec%202026.xlsx)
+## Download
+
+- **[Download the workbook (.xlsx)](https://github.com/oosilaja1/azure-security-baselines-mcsb/raw/main/Azure%20Security%20Baselines%20-%20Consolidated%20MCSB%20Dec%202026.xlsx)** (direct download)
+- Also available on the portfolio site: [oosilaja1.github.io, Program 09](https://oosilaja1.github.io/#azure-security-baselines)
 
 ## Benchmark lineage
 
