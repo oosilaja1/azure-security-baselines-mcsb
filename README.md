@@ -28,7 +28,7 @@ This repository holds a single Excel workbook that replaces 107 legacy Azure ser
 | Service Crosswalk | 69 legacy services mapped to current name, status (current, renamed, replaced, retired, no baseline), Learn update date, and link |
 | MCSB v2 Controls (Preview) | 81 controls with security principle, risk, MITRE ATT&CK, implementation guidance, criticality, and six framework mappings |
 | MCSB v1 Controls | MCSB v1 controls with CIS v8, NIST 800-53 r4 and PCI-DSS 3.2.1 mappings, plus a lookup showing whether each control remains in v2 |
-| Service Baselines (MCSB v1) | 1,147 feature-level rows across 64 services: support, default state, responsibility, guidance, Azure Policy definitions, references |
+| Service Baselines (MCSB v1) | 1,147 feature-level rows across 64 services: support, default state, responsibility, guidance, Azure Policy definitions, references, and the NIST SP 800-53 Rev. 5, ISO 27001:2022, PCI-DSS v4, CIS v8.1, NIST CSF 2.0 and SOC 2 requirements for each row |
 | Security Profiles | High-impact service behaviors for each service |
 
 ## Key changes since the legacy files

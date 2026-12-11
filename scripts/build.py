@@ -112,7 +112,7 @@ lines = [
  ('Coverage result', f'{n_cur} of your 69 services have a Microsoft baseline on Learn and are consolidated in this workbook (one of these, Data Lake Analytics, is for a service retired on 29 February 2024). 5 have no current baseline (Microsoft Entra ID, Defender for Identity, Service Fabric, Cloud Services (classic), Azure Database for MariaDB). Two database services were replaced by Flexible Server, and several services were renamed.'),
  ('head', 'How to use this workbook'),
  ('Service Crosswalk', 'One row per service from your old folders: which old versions you held, the current name, status, benchmark basis, Learn update date, number of current feature rows (live formula), and the Learn link.'),
- ('Service Baselines (MCSB v1)', 'Every current baseline in one filterable table (one row per security feature). Filter by Service, Control ID, or Responsibility (Customer / Microsoft / Shared) to build a service-level control checklist.'),
+ ('Service Baselines (MCSB v1)', 'Every current baseline in one filterable table (one row per security feature). Each row also shows the NIST SP 800-53 Rev. 5, ISO 27001:2022, PCI-DSS v4, CIS v8.1, NIST CSF 2.0 and SOC 2 requirements for its control. Filter by Service and Responsibility = Customer to get a ready-made audit checklist for that service.'),
  ('Security Profiles', 'High-impact service behaviors per service (host/OS access, VNet deployment, customer content at rest).'),
  ('MCSB v2 Controls (Preview)', 'The 81 current benchmark controls with principle, risk, MITRE ATT&CK, implementation steps, criticality and six framework mappings. Use this as the control catalog going forward.'),
  ('MCSB v1 Controls', 'The control set the service baselines are written against, with CIS v8, NIST 800-53 r4 and PCI-DSS 3.2.1 mappings, plus a live lookup showing whether each control ID still exists in MCSB v2 and its v2 title.'),
@@ -164,6 +164,20 @@ table(ws, ['Service', 'Control Domain', 'MCSB Control ID', 'MCSB Control Title',
            'Supported', 'Enabled by Default', 'Configuration Responsibility', 'Feature Notes', 'Configuration Guidance',
            'Azure Policy Built-in Definitions (Defender for Cloud monitoring)', 'Reference'],
       bl_rows, [30, 18, 10, 32, 28, 40, 10, 10, 14, 45, 60, 45, 45])
+# framework columns pulled live from the MCSB v2 tab by control ID
+V2 = "'MCSB v2 Controls (Preview)'"
+fwcols = [('NIST SP 800-53 Rev.5', 'J'), ('ISO 27001:2022', 'N'), ('PCI-DSS v4', 'K'), ('CIS Controls v8.1', 'L'), ('NIST CSF 2.0', 'M'), ('SOC 2', 'O')]
+for j, (h, src) in enumerate(fwcols):
+    col = get_column_letter(14 + j)
+    c = ws[f'{col}1']; c.value = h; c.font, c.fill, c.alignment, c.border = HFONT, PatternFill('solid', fgColor='7B2D45'), Alignment(wrap_text=True, vertical='center'), BORDER
+    ws.column_dimensions[col].width = 18
+    for i in range(2, len(bl_rows) + 2):
+        cell = ws[f'{col}{i}']
+        cell.value = f'=IFERROR(INDEX({V2}!${src}:${src},MATCH($C{i},{V2}!$A:$A,0)),"Not in MCSB v2")'
+        cell.font, cell.alignment, cell.border = BODY, WRAP, BORDER
+ws.auto_filter.ref = f'A1:S{len(bl_rows) + 1}'
+ws['U1'] = 'Note: columns N to S look up each row\'s MCSB control ID on the MCSB v2 Controls tab. "Not in MCSB v2" marks the v1-only controls (IM-9, GS-1 to GS-11); their older mappings are on the MCSB v1 Controls tab.'
+ws['U1'].font = Font(name=F, size=9, italic=True); ws['U1'].alignment = WRAP; ws.column_dimensions['U'].width = 50
 
 ws = wb.create_sheet('Security Profiles')
 table(ws, ['Service', 'Product Category', 'Customer Can Access Host / OS', "Deployable Into Customer's VNet", 'Stores Customer Content at Rest'],
