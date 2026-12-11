@@ -8,6 +8,7 @@ This repository holds a single Excel workbook that replaces 107 legacy Azure ser
 ## Download
 
 - **[Download the workbook (.xlsx)](https://github.com/oosilaja1/azure-security-baselines-mcsb/raw/main/Azure%20Security%20Baselines%20-%20Consolidated%20MCSB%20Dec%202026.xlsx)** (direct download)
+- **[Interactive explorer](https://oosilaja1.github.io/azure-baselines-explorer/)**: search controls, look up framework requirements, filter service baselines and copy an audit checklist in the browser
 - Also available on the portfolio site: [oosilaja1.github.io, Program 09](https://oosilaja1.github.io/#azure-security-baselines)
 
 ## Benchmark lineage
